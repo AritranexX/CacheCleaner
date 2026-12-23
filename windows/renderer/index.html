@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>CacheCleaner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div class="dragbar"></div>
+    <div class="glow glow-a"></div>
+    <div class="glow glow-b"></div>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-tile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 3l1.6 4.2L17 8.8l-4.4 1.6L11 14.6 9.4 10.4 5 8.8l4.4-1.6L11 3z" fill="currentColor" stroke="none"/>
+            <path d="M18 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">CacheCleaner</div>
+          <div class="brand-sub">Clean space, safely.</div>
+        </div>
+      </div>
+
+      <div class="side-label">LIBRARY</div>
+      <nav id="filters" class="filters"></nav>
+
+      <div class="side-spacer"></div>
+
+      <div class="card safety">
+        <div class="card-title">
+          <span class="shield-dot"></span>
+          Safe by design
+        </div>
+        <ul class="bullets">
+          <li>Only real cache locations are offered</li>
+          <li>System files and apps are protected</li>
+          <li>Erase skips the Recycle Bin permanently</li>
+        </ul>
+      </div>
+
+      <div class="card access">
+        <div class="access-head">
+          <div class="access-icon">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 3v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3z"/>
+              <path d="M9.2 12.2l2 2 3.6-3.8"/>
+            </svg>
+          </div>
+          <div>
+            <div class="access-title">Standard access</div>
+            <div class="access-sub" id="accessSub">Only erasable caches listed</div>
+          </div>
+        </div>
+        <p class="access-body">Windows system folders, Program Files and other user profiles are skipped. Nothing needs an admin password.</p>
+        <button class="mini-btn" id="openRecycleBtn" type="button">
+          Open Recycle Bin
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </button>
+      </div>
+
+      <div class="local">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+        100% local · nothing leaves this PC
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="dash">
+        <div class="dash-text">
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M4 5h16v6H4zM6 7h5v2H6zM4 13h16v6H4zM6 15h5v2H6z"/></svg>
+            <span id="scopeLabel">ALL FIXED DRIVES · CACHES OVER 20 MB</span>
+          </div>
+          <h1 id="title">Find caches worth clearing.</h1>
+          <p id="subtitle">Scans your drives for caches over 20 MB. System files stay protected.</p>
+        </div>
+        <button id="scanBtn" class="btn primary" type="button"></button>
+      </header>
+
+      <section class="stats">
+        <div class="stat stat-selected">
+          <div class="stat-top">
+            <span class="stat-label">SELECTED TO ERASE</span>
+            <span class="stat-icon mint">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M11 3l1.6 4.2L17 8.8l-4.4 1.6L11 14.6 9.4 10.4 5 8.8l4.4-1.6L11 3zM18 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="selValue">—</div>
+          <div class="stat-foot" id="selFoot">Nothing selected</div>
+          <div class="track"><div class="track-fill" id="selTrack"></div></div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-label">CACHES FOUND</span>
+            <span class="stat-icon blue">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm-7.4 8.1L12 15l7.4-3.9L21 12l-9 4.5L3 12l1.6-.9zm0 4L12 19l7.4-3.9L21 16l-9 4.5L3 16l1.6-.9z"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="foundValue">—</div>
+          <div class="stat-foot" id="foundFoot">Not scanned</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-label">FOLDERS SCANNED</span>
+            <span class="stat-icon violet">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M3 6a2 2 0 012-2h4.2l2 2H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/></svg>
+            </span>
+          </div>
+          <div class="stat-value" id="coverValue">—</div>
+          <div class="stat-foot" id="coverFoot">Not scanned yet</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <span id="panelTitle">Caches to review</span>
+            <span class="count-pill" id="countPill">0</span>
+            <span class="live-pill" id="livePill">LIVE</span>
+          </div>
+          <div class="panel-actions">
+            <span class="scan-caption" id="scanCaption"></span>
+            <div class="search" id="searchBox">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+              <input id="searchInput" type="text" placeholder="Search caches" spellcheck="false" autocomplete="off" />
+              <button id="searchClear" class="search-clear" type="button" title="Clear search">×</button>
+            </div>
+            <button id="eraseBtn" class="btn destructive" type="button"></button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="panel-body" id="panelBody" data-mode=""></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <div id="overlay" class="overlay"></div>
+    <div id="modal" class="modal-root"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

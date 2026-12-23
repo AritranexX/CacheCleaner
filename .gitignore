@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.build/
+*.xcuserstate
+
+# Local tooling
+.freebuff/
+
+# Build output and downloads
+dist/
+windows/dist-win/
+windows/node_modules/
+windows/install.log
+
+# Secrets: never commit signing keys
+*.key
+*.pem
+*.p12
+*.pfx

@@ -1,0 +1,51 @@
+{
+  "name": "cachecleaner-windows",
+  "productName": "CacheCleaner",
+  "version": "1.0.0",
+  "description": "Find caches over 20 MB on Windows and erase them safely. Free and local.",
+  "main": "main.js",
+  "private": true,
+  "author": "CacheCleaner",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js",
+    "snapshots": "electron . --snapshots"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "local.cachecleaner.win",
+    "productName": "CacheCleaner",
+    "copyright": "CacheCleaner",
+    "asar": true,
+    "directories": {
+      "output": "dist-win",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "core/**/*",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "CacheCleaner-${version}-Windows-x64-Portable.${ext}"
+    }
+  }
+}
